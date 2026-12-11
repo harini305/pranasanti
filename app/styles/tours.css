@@ -1,0 +1,92 @@
+.tours__grid {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(28px, 4vw, 72px);
+}
+.tours__side { display: flex; flex-direction: column; gap: clamp(10px, 2svh, 20px); min-height: 0; }
+.tours__intro { color: rgba(245, 240, 231, 0.78); max-width: 34em; }
+.tours__list { display: flex; flex-direction: column; gap: 4px; flex: 1 1 auto; min-height: 0; }
+.tours__list .tour-row { flex: 1 1 0; align-content: center; }
+.tour-row {
+  position: relative; text-align: left; cursor: pointer;
+  display: grid; grid-template-columns: 1fr auto; gap: 2px 16px;
+  padding: clamp(6px, 1.2svh, 16px) 18px clamp(6px, 1.2svh, 16px) 20px;
+  background: rgba(245, 240, 231, 0.04); border: 0; border-radius: 8px;
+  color: var(--paper);
+  transition: background-color 0.3s ease;
+}
+.tour-row::before {
+  content: ''; position: absolute; left: 0; top: 14%; bottom: 14%; width: 3px; border-radius: 3px;
+  background: var(--dawn); transform: scaleY(0); transition: transform 0.4s var(--ease-out);
+}
+.tour-row:hover { background: rgba(245, 240, 231, 0.08); }
+.tour-row.is-active { background: rgba(245, 240, 231, 0.1); }
+.tour-row.is-active::before { transform: scaleY(1); }
+.tour-row__name { font-family: var(--font-serif); font-size: clamp(18px, min(1.6vw, 3svh), 24px); line-height: 1.2; }
+.tour-row__meta { grid-column: 1; font-size: 14px; color: rgba(245, 240, 231, 0.7); }
+.tour-row__price { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-size: 14px; font-weight: 600; color: var(--sage); white-space: nowrap; }
+.tour-row.is-active .tour-row__price { color: var(--dawn); }
+.tours__giving { font-size: var(--fs-small); color: rgba(245, 240, 231, 0.7); max-width: 40em; }
+
+.tours__stage { display: flex; flex-direction: column; gap: clamp(12px, 2svh, 20px); min-height: 0; }
+.tours__photo { flex: 1 1 0; min-height: 160px; background: var(--ink-2); }
+.tours__photo img { position: absolute; inset: 0; }
+.tours__tiles { position: absolute; inset: 0; }
+.tours__summary {
+  position: absolute; z-index: 2; left: 0; right: 0; bottom: 0;
+  padding: 48px clamp(16px, 2vw, 28px) clamp(14px, 2svh, 22px);
+  background: linear-gradient(0deg, rgba(19,35,58,0.88), rgba(19,35,58,0));
+  font-size: clamp(15px, min(1.1vw, 2svh), 17px); max-width: 100%;
+}
+
+/* Dawn clock */
+.clock { padding: 0 4px; }
+.clock__track { position: relative; height: 50px; margin: 0 30px; }
+.clock__base, .clock__progress {
+  position: absolute; left: 0; right: 0; top: 14px; height: 3px; border-radius: 3px;
+}
+.clock__base { background: rgba(245, 240, 231, 0.16); }
+.clock__progress {
+  background: linear-gradient(90deg, #3b5a8a 0%, var(--sage) 45%, var(--dawn) 100%);
+  transform-origin: left; transform: scaleX(0);
+}
+.clock__sun { position: absolute; left: 0; top: 15px; width: 0; height: 0; pointer-events: none; z-index: 2; }
+.clock__sun i {
+  position: absolute; left: -11px; top: -11px; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--dawn); box-shadow: 0 0 0 6px rgba(232, 164, 98, 0.22), 0 0 22px rgba(232, 164, 98, 0.6);
+}
+.clock__stop {
+  position: absolute; top: 0; translate: -50% 0;
+  width: 44px; height: 50px; padding: 0; border: 0; background: transparent; cursor: pointer; color: var(--paper);
+}
+.clock__stop::before {
+  content: ''; position: absolute; left: 50%; top: 10px; width: 11px; height: 11px; translate: -50% 0;
+  border-radius: 50%; background: var(--ink); border: 2px solid rgba(245, 240, 231, 0.4);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+.clock__stop.is-lit::before { background: var(--dawn); border-color: var(--dawn); }
+.clock__time {
+  position: absolute; left: 50%; top: 30px; translate: -50% 0; white-space: nowrap;
+  font-size: 12.5px; color: rgba(245, 240, 231, 0.6);
+}
+.clock__stop.is-current .clock__time { color: var(--paper); font-weight: 600; }
+.clock__caption { margin-top: 6px; font-size: 15px; color: rgba(245, 240, 231, 0.85); min-height: 1.5em; }
+.clock__caption strong { color: var(--dawn); font-weight: 600; margin-right: 6px; }
+
+.tours__facts { display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: end; }
+.tours__facts dl { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.tours__facts dt { font-size: 13px; font-weight: 600; color: var(--sage); }
+.tours__facts dd { margin: 2px 0 0; font-size: 14px; line-height: 1.4; color: rgba(245, 240, 231, 0.88); }
+
+@media (max-width: 1180px) and (min-width: 900px) {
+  .tours__facts { grid-template-columns: 1fr; }
+  .tours__facts .btn { justify-self: start; }
+  .clock__time { font-size: 11.5px; }
+}
+@media (max-width: 899px) {
+  .tours__grid { grid-template-columns: 1fr; }
+  .tours__photo { aspect-ratio: 4 / 3; flex: none; }
+  .tours__facts { grid-template-columns: 1fr; }
+  .tours__facts dl { grid-template-columns: 1fr; gap: 10px; }
+  .clock__time { display: none; }
+  .clock__stop.is-current .clock__time { display: block; }
+}

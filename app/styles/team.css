@@ -1,0 +1,67 @@
+.team__grid {
+  display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: clamp(28px, 4vw, 72px);
+}
+.team__side { display: flex; flex-direction: column; gap: clamp(14px, 2.4svh, 24px); min-height: 0; }
+.team__side > p { color: var(--muted); }
+.team__picker { display: flex; flex-direction: column; gap: 8px; flex: 1 1 auto; min-height: 0; }
+.team__pick {
+  flex: 1 1 0; max-height: 104px;
+  display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; align-content: center; column-gap: 16px;
+  min-height: 52px; padding: 8px 18px 8px 10px; border-radius: 8px; cursor: pointer; text-align: left;
+  border: 0; background: rgba(34, 72, 133, 0.07); color: var(--ink);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+.team__pick:hover { background: rgba(34, 72, 133, 0.13); }
+.team__pick.is-on { background: var(--blue); color: var(--paper); }
+.team__pick-thumb { grid-row: 1 / span 2; width: clamp(40px, 6.4svh, 64px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; }
+.team__pick-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.team__pick-name { font-family: var(--font-serif); font-size: clamp(18px, min(1.5vw, 2.8svh), 22px); align-self: end; line-height: 1.15; }
+.team__pick-role { font-size: 13.5px; opacity: 0.8; align-self: start; }
+
+/* Desktop stage: four full-size layers, each clipped to its slice */
+.team__stage { position: relative; min-height: 0; isolation: isolate; }
+.team__layer { position: absolute; inset: 0; overflow: hidden; cursor: pointer; will-change: clip-path; }
+.team__media { position: absolute; top: 0; bottom: 0; left: 0; width: 46%; will-change: transform; }
+.team__media img { width: 100%; height: 100%; object-fit: cover; }
+.team__layer::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(0deg, rgba(19, 35, 58, 0.9) 0%, rgba(19, 35, 58, 0.35) 38%, rgba(19, 35, 58, 0) 60%);
+}
+.team__layer.is-open::after {
+  background: linear-gradient(0deg, rgba(19, 35, 58, 0.94) 0%, rgba(19, 35, 58, 0.86) 42%, rgba(19, 35, 58, 0.4) 62%, rgba(19, 35, 58, 0) 78%);
+}
+.team__name {
+  position: absolute; left: 0; bottom: 18px; z-index: 2; padding: 0 12px;
+  text-align: center; color: var(--paper); font-weight: 600; font-size: 15px;
+  transition: opacity 0.3s ease;
+}
+.team__layer.is-open .team__name { opacity: 0; }
+.team__text {
+  position: absolute; left: 0; bottom: 0; z-index: 2; width: 46%;
+  padding: clamp(18px, 3svh, 30px) clamp(18px, 1.8vw, 28px);
+  color: var(--paper); opacity: 0; transition: opacity 0.35s ease 0.1s;
+}
+.team__layer.is-open .team__text { opacity: 1; }
+.team__text h3 { font-size: var(--fs-h3); }
+.team__role { color: var(--dawn); font-weight: 600; font-size: 14px; margin-top: 4px !important; }
+.team__text ul { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.team__text li { position: relative; padding-left: 16px; font-size: clamp(13.5px, min(1vw, 1.9svh), 15px); line-height: 1.4; color: rgba(245, 240, 231, 0.9); }
+.team__text li::before { content: ''; position: absolute; left: 0; top: 0.55em; width: 7px; height: 7px; border-radius: 50%; background: var(--sage); }
+.team__quote { margin-top: 10px !important; font-family: var(--font-serif); font-size: clamp(15px, min(1.15vw, 2.1svh), 18px); line-height: 1.35; }
+
+@media (max-width: 899px) {
+  .team__grid { grid-template-columns: 1fr; }
+  .team__picker { display: none; }
+  .team__stage { display: grid; gap: 14px; }
+  .team__layer {
+    position: relative; inset: auto; border-radius: 10px; overflow: hidden;
+    display: flex; flex-direction: column; background: var(--ink); cursor: default;
+    clip-path: none !important;
+  }
+  .team__layer::after { display: none; }
+  .team__media { position: relative; width: 100%; aspect-ratio: 4 / 3; min-height: 0; overflow: hidden; transform: none !important; }
+  .team__media img { position: absolute; inset: 0; }
+  .team__name { display: none; }
+  .team__text { position: static; width: 100%; opacity: 1; transform: none !important; }
+}

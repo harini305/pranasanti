@@ -1,0 +1,7 @@
+docs/
+scripts/
+design-backups/
+.taste-skill
+.vercel
+.env*
+*.log

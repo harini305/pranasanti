@@ -1,0 +1,14 @@
+node_modules
+.next
+out
+*.log
+.taste-skill
+
+# Audit, build-time tooling and source originals stay local
+docs/
+scripts/
+design-backups/
+
+# Vercel
+.vercel
+.env*

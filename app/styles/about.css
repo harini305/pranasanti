@@ -1,0 +1,97 @@
+.about__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(28px, 4vw, 72px);
+}
+.about__text {
+  display: flex; flex-direction: column;
+  gap: clamp(14px, 2.4svh, 26px);
+  min-height: 0;
+}
+.about__text > p { color: var(--muted); max-width: 36em; }
+.about__founded { font-weight: 500; color: var(--text) !important; }
+
+/* The knot selector */
+.knot {
+  flex: 1 1 auto; min-height: 0;
+  display: grid; grid-template-columns: auto 1fr; align-items: center;
+  gap: clamp(18px, 2.4vw, 36px);
+  padding: clamp(14px, 2.4svh, 26px) clamp(16px, 2vw, 28px);
+  background: var(--paper-2); border-radius: 10px;
+}
+.knot__art { width: clamp(110px, min(16vw, 27svh), 270px); aspect-ratio: 484 / 452; }
+.knot__svg { width: 100%; height: 100%; overflow: visible; display: block; }
+.knot__lit { fill: var(--dawn); opacity: 0; transition: opacity 0.45s ease; }
+.knot__lit.is-on { opacity: 1; }
+.knot__hit { fill: transparent; cursor: pointer; }
+.knot__controls { display: flex; flex-wrap: wrap; gap: 8px 10px; align-content: center; }
+.knot__btn {
+  min-height: 44px; padding: 0 18px; border-radius: 999px; cursor: pointer;
+  border: 1.5px solid var(--blue); background: transparent; color: var(--blue);
+  font-size: 15px; font-weight: 500;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+.knot__btn:hover { background: rgba(34, 72, 133, 0.08); }
+.knot__btn.is-on { background: var(--blue); color: var(--paper); }
+.knot__line {
+  flex: 1 1 100%; margin-top: 6px;
+  font-family: var(--font-serif); font-size: var(--fs-h3); line-height: 1.15; color: var(--ink);
+}
+
+/* Visual composition: lobe photo + film circle + quote card */
+.about__visual { position: relative; min-height: 0; container-type: size; }
+.about__photo { position: absolute; left: 0; top: 0; bottom: 0; width: 58%; }
+.about__photo img { position: absolute; inset: 0; }
+.about__film {
+  position: absolute; right: 0; top: 0;
+  width: min(40cqw, 46cqh); aspect-ratio: 1; padding: 0; border: 0; cursor: pointer;
+  color: var(--paper);
+}
+.about__film img { position: absolute; inset: 0; height: 100%; object-position: 30% 50%; }
+.about__film::before {
+  content: ''; position: absolute; inset: 0; z-index: 1;
+  background: radial-gradient(circle at 50% 50%, rgba(19,35,58,0.1), rgba(19,35,58,0.55));
+}
+.about__play {
+  position: absolute; z-index: 2; left: 50%; top: 50%; translate: -50% -60%;
+  width: 64px; height: 64px; border-radius: 50%; background: var(--dawn); color: var(--ink);
+  display: grid; place-items: center; transition: transform 0.35s var(--ease-out);
+}
+.about__play svg { width: 26px; height: 26px; margin-left: 3px; }
+.about__film-label {
+  position: absolute; z-index: 2; left: 0; right: 0; bottom: 20%;
+  text-align: center; font-weight: 600; font-size: 15px;
+}
+.about__quote {
+  position: absolute; right: 0; bottom: 0; margin: 0;
+  top: calc(min(40cqw, 46cqh) + clamp(14px, 2.4svh, 24px));
+  width: 50%;
+  display: flex; flex-direction: column; justify-content: center;
+  background: var(--ink); color: var(--paper);
+  padding: clamp(20px, 3svh, 32px) clamp(20px, 2.2vw, 34px);
+  border-radius: 10px;
+}
+.about__quote::before {
+  content: "“"; font-family: var(--font-serif); color: var(--dawn);
+  font-size: clamp(56px, 9svh, 96px); line-height: 0.7; height: 0.45em;
+}
+.about__quote blockquote {
+  margin: 14px 0 0; font-family: var(--font-serif);
+  font-size: clamp(17px, min(1.6vw, 2.9svh), 26px); line-height: 1.35;
+}
+.about__quote figcaption { margin-top: 12px; font-size: var(--fs-small); color: var(--dawn); font-weight: 600; }
+
+@media (max-width: 899px) {
+  .about__grid { grid-template-columns: 1fr; }
+  .about__visual { height: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .about__photo { position: relative; width: auto; grid-column: 1 / -1; aspect-ratio: 4 / 5; }
+  .about__film { position: relative; width: 100%; }
+  .about__quote { position: relative; width: auto; top: auto; }
+  .about__visual { container-type: normal; }
+  .about__film { width: 100%; }
+  .knot { grid-template-columns: 1fr; justify-items: start; }
+}
+@media (max-width: 520px) {
+  .about__visual { grid-template-columns: 1fr; }
+  .about__film { width: 70%; justify-self: center; }
+}

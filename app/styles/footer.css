@@ -1,0 +1,42 @@
+.footer {
+  background: var(--blue); color: var(--paper);
+  padding: 0 var(--pad-x);
+  display: flex; flex-direction: column; justify-content: center;
+}
+@media (min-width: 900px) and (min-height: 600px) {
+  .footer { height: var(--footer-h); }
+}
+.footer a { text-decoration: none; }
+.footer a:hover { color: var(--dawn-soft); }
+.footer__row { display: flex; align-items: center; gap: clamp(18px, 3vw, 48px); }
+.footer__brand { flex: none; }
+.footer__brand .logo__mark { width: 36px; height: 33px; }
+.footer__brand .logo__word { font-size: 20px; }
+.footer__links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.footer__links a { font-size: 15px; font-weight: 500; display: inline-block; padding: 4px 0; }
+.footer__contact { margin-left: auto; font-size: 13.5px; line-height: 1.45; color: rgba(245, 240, 231, 0.85); text-align: right; }
+.footer__social { list-style: none; margin: 0; padding: 0; display: flex; gap: 6px; }
+.footer__social a {
+  width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+  border: 1.5px solid rgba(245, 240, 231, 0.35); transition: background-color 0.25s ease, color 0.25s ease;
+}
+.footer__social a:hover { background: var(--paper); color: var(--blue); }
+.footer__social svg { width: 18px; height: 18px; }
+.footer__base {
+  display: flex; justify-content: space-between; gap: 16px; margin-top: 8px; padding-top: 6px;
+  border-top: 1px solid transparent;
+  font-size: 13px; color: rgba(245, 240, 231, 0.78);
+}
+.footer__legal { display: flex; gap: 18px; }
+.footer__legal .link-btn { color: rgba(245, 240, 231, 0.9); font-size: 13px; padding-block: 4px; margin-block: -4px; }
+
+@media (max-width: 1180px) and (min-width: 900px) {
+  .footer__contact { display: none; }
+  .footer__social { margin-left: auto; }
+}
+@media (max-width: 899px) {
+  .footer { padding-top: 28px; padding-bottom: 24px; }
+  .footer__row { flex-direction: column; align-items: flex-start; gap: 18px; }
+  .footer__contact { margin-left: 0; text-align: left; }
+  .footer__base { flex-direction: column; gap: 6px; margin-top: 18px; padding-top: 14px; }
+}
